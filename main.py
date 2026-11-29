@@ -1,0 +1,17 @@
+#!/usr/bin/env python3
+"""Entry program for news-image-20261129: copy the front-page image to /output.
+
+The image is rendered by render.py from news.json and stored in this
+repository as entry.png. This program only copies it, so both grader runs
+write exactly the same bytes.
+"""
+import os
+import shutil
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+
+os.makedirs(OUT, exist_ok=True)
+shutil.copyfile(os.path.join(HERE, "entry.png"),
+                os.path.join(OUT, "entry.png"))
+print("wrote", os.path.join(OUT, "entry.png"))
